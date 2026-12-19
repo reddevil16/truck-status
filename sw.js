@@ -11,3 +11,17 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(e.request, {ignoreSearch: true}))
   );
 });
+// 19.12.2026: известия (Web Push) — праща ги компютърът след всяко обновяване, когато има нещо ново
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data.json(); } catch (x) { d = {title: 'TRUCK STATUS', body: e.data ? e.data.text() : ''}; }
+  e.waitUntil(self.registration.showNotification(d.title || 'TRUCK STATUS',
+    {body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', vibrate: [200, 100, 200]}));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({type: 'window', includeUncontrolled: true}).then(l => {
+    for (const c of l) { if ('focus' in c) { c.navigate && c.navigate(c.url); return c.focus(); } }
+    return clients.openWindow('./');
+  }));
+});
