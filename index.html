@@ -91,7 +91,8 @@ body.cmp .list{gap:6px} body.cmp h3{font-size:15px}
   background:#14202e;color:#fff;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .tk .lb{flex:0 0 auto;display:flex;align-items:center;padding:0 12px;background:#c00000;font-weight:800;letter-spacing:.5px;z-index:1}
 .tk .lb.y{background:#d68a00}
-.tk .vp{flex:1;overflow:hidden;position:relative}
+.tk .vp{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:pan-y;user-select:none}
+.tk .vp.dg{cursor:grabbing}
 .tk .tr{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;white-space:nowrap;
   animation:tkm var(--d) linear infinite;padding-left:100%}
 .tk:hover .tr,.tk.pz .tr{animation-play-state:paused}
@@ -111,8 +112,8 @@ body.cmp .list{gap:6px} body.cmp h3{font-size:15px}
 .push textarea{width:100%;box-sizing:border-box;font:12px var(--mono,monospace);word-break:break-all}
 </style>
 <div class="wrapx">
-<div class="tk" data-sig="542c13da1c" title="Тенденции — посочете/докоснете етикета, за да спре; клик върху съобщение = филтър"><span class="lb">ВНИМАНИЕ (5)</span><div class="vp"><div class="tr" style="--d:84s"><span class="it red" data-k="UA|AB5131MC|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ УМ 3141: AB5131MC/AB7093XG: в УМ нето 22 450 кг, в декларацията 22 540 кг</span><span class="sp">◆</span><span class="it red" data-k="UA|AB0482KI|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ УМ 3141: AB0482KI/AB1041XG: в УМ влекачът е AB7093MC (при нас AB0482KI)</span><span class="sp">◆</span><span class="it red" data-k="UA|AB7093MC|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ УМ 3141: AB7093MC/AB2269XG: в УМ ремаркето е AB1041XG (при нас AB2269XG)</span><span class="sp">◆</span><span class="it red" data-k="UA|AB7093MC|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ УМ 3141: AB7093MC/AB2269XG: в УМ нето 22 000 кг, в декларацията 20 500 кг</span><span class="sp">◆</span><span class="it info" data-k="UA|AB3153ME|2026-12-21~UA|AB3150BM|2026-12-21~UA|AB4751CB|2026-12-21~UA|AB5131MC|2026-12-21~UA|AB5058CI|2026-12-21~UA|AB0482KI|2026-12-21~UA|AB7093MC|2026-12-21~UA|BX5174BX|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ (Екатерина Драгиева) — УМ 3141 до Леспорт: освобождаване на 8 камиона (22.12 10:15)</span><span class="sp">◆</span></div></div><button class="x" title="Скрий, докато не се появи ново">✕</button></div>
-<div><h1>TRUCK STATUS · слънчоглед</h1><p class="sub">Обновено 22.12.2026 11:22 (MISV2/custdebt2 към 22.12 11:20) · 21 активни камиона</p></div>
+<div class="tk" data-sig="542c13da1c" title="Тенденции — посочете/докоснете етикета, за да спре; плъзнете текста с мишката (или колелцето) напред-назад; клик върху съобщение = филтър"><span class="lb">ВНИМАНИЕ (5)</span><div class="vp"><div class="tr" style="--d:84s"><span class="it red" data-k="UA|AB5131MC|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ УМ 3141: AB5131MC/AB7093XG: в УМ нето 22 450 кг, в декларацията 22 540 кг</span><span class="sp">◆</span><span class="it red" data-k="UA|AB0482KI|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ УМ 3141: AB0482KI/AB1041XG: в УМ влекачът е AB7093MC (при нас AB0482KI)</span><span class="sp">◆</span><span class="it red" data-k="UA|AB7093MC|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ УМ 3141: AB7093MC/AB2269XG: в УМ ремаркето е AB1041XG (при нас AB2269XG)</span><span class="sp">◆</span><span class="it red" data-k="UA|AB7093MC|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ УМ 3141: AB7093MC/AB2269XG: в УМ нето 22 000 кг, в декларацията 20 500 кг</span><span class="sp">◆</span><span class="it info" data-k="UA|AB3153ME|2026-12-21~UA|AB3150BM|2026-12-21~UA|AB4751CB|2026-12-21~UA|AB5131MC|2026-12-21~UA|AB5058CI|2026-12-21~UA|AB0482KI|2026-12-21~UA|AB7093MC|2026-12-21~UA|BX5174BX|2026-12-21" title="Клик — покажи тези камиони"><b></b>ОДБХ (Екатерина Драгиева) — УМ 3141 до Леспорт: освобождаване на 8 камиона (22.12 10:15)</span><span class="sp">◆</span></div></div><button class="x" title="Скрий, докато не се появи ново">✕</button></div>
+<div><h1>TRUCK STATUS · слънчоглед</h1><p class="sub">Обновено 22.12.2026 11:27 (MISV2/custdebt2 към 22.12 11:25) · 21 активни камиона</p></div>
 <div class="stale" id="stale" hidden></div>
 <div class="news" id="news" hidden><span id="newst"></span><button id="seenall">✓ Видях всички</button></div>
 <div class="push" id="push" hidden><button id="pbtn">🔔 Включи известия на този телефон</button>
@@ -134,7 +135,7 @@ body.cmp .list{gap:6px} body.cmp h3{font-size:15px}
 <p class="empty" id="none" hidden>Няма камиони по този филтър.</p>
 </div>
 <script>
-const GEN='2026-12-22T11:22',PCOLL='2026-12-22T11:20',PK='BF7zjotSR5kWISC_zcA0LxeCUdzHIH4kPtgm684JjFKLnhPIaXqovJer5iz_Hc6UvP-fbqph3Aj9idmIJyaokco';
+const GEN='2026-12-22T11:28',PCOLL='2026-12-22T11:25',PK='BF7zjotSR5kWISC_zcA0LxeCUdzHIH4kPtgm684JjFKLnhPIaXqovJer5iz_Hc6UvP-fbqph3Aj9idmIJyaokco';
 const LS={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}};
 // 19.12: известия на телефона (Web Push) — бутонът дава код, който се праща в чата с Claude (той го добавя на компютъра)
 (async()=>{try{const box=document.getElementById('push'),pb=document.getElementById('pbtn');
@@ -175,6 +176,22 @@ if(grp){const cnt={};cs.forEach(c=>{if(!c.hidden)cnt[c.dataset.s]=(cnt[c.dataset
 document.getElementById('none').hidden=n>0}
 // 17.12 (проба): бягащ ред — докосване на съобщение = само тези камиони (лентата спира), второ — всички;
 // докосване на „ВНИМАНИЕ“ спира/пуска; ✕ скрива до ново съобщение
+(()=>{const T=document.querySelector('.tk');if(!T)return;const vp=T.querySelector('.vp'),tr=T.querySelector('.tr');
+const an=()=>(tr.getAnimations&&tr.getAnimations()[0])||null;
+const move=dx=>{const a=an();if(!a)return;const D=a.effect.getTiming().duration,w=tr.offsetWidth||1;
+ a.currentTime=(((a.currentTime||0)-dx/w*D)%D+D)%D};
+let x0=null,last=0,moved=false,pid=null;
+vp.addEventListener('pointerdown',e=>{if(e.button)return;x0=last=e.clientX;moved=false;pid=e.pointerId});
+vp.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==pid)return;
+ if(!moved&&Math.abs(e.clientX-x0)>5){moved=true;vp.classList.add('dg');T.classList.add('pz');try{vp.setPointerCapture(pid)}catch(_){}}
+ if(moved){move(e.clientX-last);last=e.clientX;e.preventDefault()}});
+const up=e=>{if(x0===null)return;x0=null;vp.classList.remove('dg');if(moved){T._drag=true;setTimeout(()=>T._drag=false,50);
+ if(!matchMedia('(hover:none)').matches&&!T.querySelector('.it.on'))T.classList.remove('pz')}};
+vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+T.addEventListener('click',e=>{if(T._drag){e.stopPropagation();e.preventDefault();T._drag=false}},true);
+vp.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;move(-d);e.preventDefault()},{passive:false});
+})();
+
 (()=>{const T=document.querySelector('.tk');if(!T)return;
 if(localStorage.getItem('tkHide')===T.dataset.sig){T.style.display='none';return}
 T.querySelector('.x').onclick=()=>{localStorage.setItem('tkHide',T.dataset.sig);T.style.display='none';tks=null;apply()};
