@@ -108,19 +108,28 @@ body.cmp .list{gap:6px} body.cmp h3{font-size:15px}
 @keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 
 .tk{margin:0;height:34px;font-size:14px} .tk .lb{padding:0 8px;font-size:12px}
-.push button{border:1px solid var(--line,#ccc);background:transparent;color:inherit;border-radius:8px;padding:6px 12px;font:600 13px var(--sans);cursor:pointer}
-.push button.on{background:#e6f4ea;color:#1e7b34;border-color:#1e7b34}
-.push #pbox{margin-top:6px;font-size:13px} .push #pbox p{margin:0 0 4px}
+.hd{display:flex;align-items:flex-start;gap:10px} .hd>div{flex:1;min-width:0}
+.bell{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer}
+.bell.on{color:var(--ok)} .bell.on .bf{fill:currentColor} .bell.on .sl{display:none} .bell[aria-expanded="true"]{background:var(--chip)}
+.bell:focus-visible{outline:3px solid var(--acc)}
+.push{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.push h2{margin:0;font:700 15px var(--sans)} .push p{margin:0;color:var(--mut)} .push .pb{display:flex;flex-wrap:wrap;gap:8px}
+.push button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:9px 12px;font:600 13px var(--sans);cursor:pointer}
+.push #pon{background:var(--acc);color:var(--card);border-color:var(--acc)}
 .push textarea{width:100%;box-sizing:border-box;font:12px var(--mono,monospace);word-break:break-all}
 </style>
 <div class="wrapx">
 <div class="tk" data-sig="d168bdb6a6" title="Тенденции — посочете/докоснете етикета, за да спре; плъзнете текста с мишката (или колелцето) напред-назад; клик върху съобщение = филтър"><span class="lb y">ВНИМАНИЕ (4)</span><div class="vp"><div class="tr" style="--d:78s"><span class="it yellow" data-k="UA|AB0368IT|2026-12-22~UA|AC8932HK|2026-12-22" title="Клик — покажи тези камиони"><b></b>ОДБХ: 2 камиона към Варна Запад без уведомление за освобождаване (фито пратено от 22.12 15:36)</span><span class="sp">◆</span><span class="it yellow" data-k="UA|BC3453PE|2026-12-22~UA|BX2270HH|2026-12-22~UA|BC3454PC|2026-12-22~UA|AT4260IO|2026-12-22~UA|CE5389EI|2026-12-22~UA|CE5140EI|2026-12-22~UA|CE5134EI|2026-12-22~UA|CE5097HB|2026-12-22~UA|CE6540EH|2026-12-22~UA|BX5909HP|2026-12-22~UA|BX6787IK|2026-12-22" title="Клик — покажи тези камиони"><b></b>ОДБХ: 11 камиона към Леспорт без уведомление за освобождаване (фито пратено от 22.12 15:22)</span><span class="sp">◆</span><span class="it info" data-k="" title=""><b></b>ОДБХ (Екатерина Драгиева) — УМ 3141 до Леспорт: освобождаване на 8 камиона (22.12 10:15)</span><span class="sp">◆</span><span class="it info" data-k="" title=""><b></b>ОДБХ (Екатерина Драгиева) — УМ 3155 до Варна Запад: освобождаване на 1 камион (22.12 15:23)</span><span class="sp">◆</span></div></div><button class="x" title="Скрий, докато не се появи ново">✕</button></div>
-<div><h1>TRUCK STATUS · слънчоглед</h1><p class="sub">Обновено 22.12.2026 20:13 (MISV2/custdebt2 към 22.12 19:00) · 13 активни камиона</p></div>
+<div class="hd"><div><h1>TRUCK STATUS · слънчоглед</h1><p class="sub">Обновено 22.12.2026 21:30 (MISV2/custdebt2 към 22.12 19:00) · 13 активни камиона</p></div>
+<button id="pbtn" class="bell" type="button" hidden aria-expanded="false" aria-controls="pbox" aria-label="Известия"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bf" d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8h-17C3.500 16 6 15 6 9z"/><path d="M10 20.500a2.200 2.200 0 0 0 4 0"/><path class="sl" d="M4 3l16 18"/></svg></button></div>
+<div class="push" id="pbox" hidden><h2 id="pst"></h2>
+<p>Телефонът звъни, когато при обновяване има нещо ново: нови камиони, приети декларации, проби, фито, под проверка, платено от Олива, разтоварване, вдигнати стоки, нови документи.</p>
+<p id="phint"></p>
+<div class="pb"><button id="pon">Включи известията</button><button id="pshow">Покажи кода</button><button id="poff">Изключи на този телефон</button></div>
+<div id="pcbox" hidden><p>Пратете този код в чата с Claude (веднъж за телефона):</p><textarea id="pcode" readonly rows="3" aria-label="Код за известията"></textarea>
+<button id="pcopy">⧉ Копирай кода</button></div></div>
 <div class="stale" id="stale" hidden></div>
 <div class="news" id="news" hidden><span id="newst"></span><button id="seenall">✓ Видях всички</button></div>
-<div class="push" id="push" hidden><button id="pbtn">🔔 Включи известия на този телефон</button>
-<div id="pbox" hidden><p>Пратете този код в чата с Claude (веднъж за телефона):</p><textarea id="pcode" readonly rows="3"></textarea>
-<button id="pcopy">⧉ Копирай кода</button></div></div>
 <div class="nowb ok"><h2>✓ Всичко е пуснато от нас</h2><p>Чакаме — ОДБХ: 13</p></div>
 <div class="filters" hidden><button class="f on" data-f=""><b>13</b>Всички</button><button class="f" data-f="ОДБХ: проби и потвърждение"><b>13</b>проби и потвърждение (ОДБХ)</button></div>
 <div class="row"><button class="o on" data-c="">Всички</button><button class="o" data-c="002002"><span class="cu cu-002002">002002</span><b>2</b></button><button class="o" data-c="002006"><span class="cu cu-002006">002006</span><b>11</b></button></div>
@@ -137,22 +146,30 @@ body.cmp .list{gap:6px} body.cmp h3{font-size:15px}
 <p class="empty" id="none" hidden>Няма камиони по този филтър.</p>
 </div>
 <script>
-const GEN='2026-12-22T20:13',PCOLL='2026-12-22T19:00',PK='BF7zjotSR5kWISC_zcA0LxeCUdzHIH4kPtgm684JjFKLnhPIaXqovJer5iz_Hc6UvP-fbqph3Aj9idmIJyaokco';
+const GEN='2026-12-22T21:30',PCOLL='2026-12-22T19:00',PK='BF7zjotSR5kWISC_zcA0LxeCUdzHIH4kPtgm684JjFKLnhPIaXqovJer5iz_Hc6UvP-fbqph3Aj9idmIJyaokco';
 const LS={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}};
 // 19.12: известия на телефона (Web Push) — бутонът дава код, който се праща в чата с Claude (той го добавя на компютъра)
-(async()=>{try{const box=document.getElementById('push'),pb=document.getElementById('pbtn');
+// 22.12 (клиентът): само камбанка горе вдясно — зелена = включени, зачеркната = изключени; натискане отваря подробностите
+(async()=>{try{const el=i=>document.getElementById(i),pb=el('pbtn'),bx=el('pbox');
 if(!PK||!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return;
-box.hidden=false;const reg=await navigator.serviceWorker.ready;
+const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
 const b64u=s=>s.split('+').join('-').split('/').join('_').replace(/=+$/,'');
-const showCode=s=>{document.getElementById('pcode').value=b64u(btoa(JSON.stringify(s.toJSON())));document.getElementById('pbox').hidden=false};
-const old=await reg.pushManager.getSubscription();
-if(old&&Notification.permission==='granted'){pb.textContent='🔔 Известия: включени (код)';pb.classList.add('on')}
-pb.onclick=async()=>{const bx=document.getElementById('pbox');if(!bx.hidden){bx.hidden=true;return}
-if(await Notification.requestPermission()!=='granted'){alert('Известията са забранени — разрешете ги в настройките на Chrome за този сайт.');return}
+function draw(){const on=!!sub&&Notification.permission==='granted',no=Notification.permission==='denied';
+pb.classList.toggle('on',on);pb.setAttribute('aria-label',on?'Известия: включени':'Известия: изключени');
+el('pst').textContent=on?'🔔 Известията са включени на този телефон':'🔕 Известията са изключени на този телефон';
+el('phint').textContent=on?'Ако не идват, покажете кода и го пратете в чата с Claude.':no?'Забранени са в телефона — разрешете ги от настройките на Chrome за този сайт и отворете страницата пак.':'След включване излиза код — пратете го в чата с Claude, за да започнат да идват.';
+el('pon').hidden=on||no;el('pshow').hidden=el('poff').hidden=!on;if(!on)el('pcbox').hidden=true}
+function code(){el('pcode').value=b64u(btoa(JSON.stringify(sub.toJSON())));el('pcbox').hidden=false}
+draw();pb.hidden=false;
+pb.onclick=()=>{bx.hidden=!bx.hidden;pb.setAttribute('aria-expanded',!bx.hidden);if(bx.hidden)el('pcbox').hidden=true};
+el('pon').onclick=async()=>{try{if(await Notification.requestPermission()==='granted'){
 const k=PK.split('-').join('+').split('_').join('/');const u=Uint8Array.from(atob(k+'='.repeat((4-k.length%4)%4)),c=>c.charCodeAt(0));
-let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u});
-pb.textContent='🔔 Известия: включени (код)';pb.classList.add('on');showCode(s)};
-document.getElementById('pcopy').onclick=async e=>{const t=document.getElementById('pcode');t.select();
+sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u});draw();code()}else draw()}
+catch(x){el('phint').textContent='Не се получи — отворете страницата в Chrome и опитайте пак.'}};
+el('pshow').onclick=()=>{if(el('pcbox').hidden)code();else el('pcbox').hidden=true};
+el('poff').onclick=async()=>{if(!confirm('Да изключа ли известията на този телефон? За да ги включите пак, ще трябва нов код.'))return;
+if(await sub.unsubscribe())sub=null;draw()};
+el('pcopy').onclick=async e=>{const t=el('pcode');t.select();
 try{await navigator.clipboard.writeText(t.value)}catch(x){document.execCommand('copy')}e.target.textContent='✓ Копирано'};
 }catch(x){}})();
 let tks=null,f='',v='a',kk='',cu='',bb='',ord=LS.g('m_ord')||'i',grp=!!LS.g('m_grp');const q=document.getElementById('q');
